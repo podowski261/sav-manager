@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SAV Manager - Connexion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Card Material Design */
+    .login-wrapper {
+      background: #ffffff;
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* Ombre douce */
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .login-wrapper:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Logo & Titre */
+    .logo-container {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #0d6efd, #0043a8);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 600;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px auto;
+      box-shadow: 0 4px 10px rgba(13, 110, 253, 0.3);
+    }
+
+    h3 {
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    /* Champs Input Material */
+    .form-floating > .form-control {
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      height: 50px;
+    }
+
+    .form-floating > .form-control:focus {
+      border-color: #0d6efd;
+      box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+    }
+
+    .form-floating > label {
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    /* Bouton */
+    .btn-login {
+      background: #0d6efd;
+      border: none;
+      height: 48px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(13, 110, 253, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn-login:hover {
+      background: #0b5ed7;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(13, 110, 253, 0.35);
+    }
+
+    .footer-text {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    #error-msg {
+      font-size: 13px;
+      margin-bottom: 15px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="logo-container">
+    <i class="bi bi-shield-lock"></i>
+  </div>
+  <h3>Bienvenue</h3>
+  <p class="subtitle">Connectez-vous pour accéder </p>
+
+  <form id="login-form">
+    <div class="form-floating mb-3">
+      <input type="text" class="form-control" id="username" placeholder="Utilisateur" required autocomplete="off">
+      <label for="username">Identifiant</label>
+    </div>
+    
+    <div class="form-floating mb-3">
+      <input type="password" class="form-control" id="password" placeholder="Mot de passe" required>
+      <label for="password">Mot de passe</label>
+    </div>
+
+    <div id="error-msg" class="text-danger fw-medium"></div>
+
+    <button type="submit" class="btn btn-primary w-100 btn-login">
+      Se connecter
+    </button>
+  </form>
+
+  <div class="footer-text">
+    &copy; 2025 SAV Manager System by Mick
+  </div>
+</div>
+
+<script>
+  // Raha efa connecté dia alefa any amin'ny dashboard avy hatrany
+  (function autoRedirect() {
+    const user = localStorage.getItem('savUserName');
+    if (user) window.location.href = '/dashboard.html';
+  })();
+
+  const form = document.getElementById('login-form');
+  const errorMsg = document.getElementById('error-msg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    
+    errorMsg.textContent = "Vérification...";
+    errorMsg.className = "text-primary fw-medium mb-3";
+
+    try {
+      const res = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: u, password: p })
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem('savUserName', data.username);
+        localStorage.setItem('savUserRole', data.role);
+        window.location.href = '/dashboard.html';
+      } else {
+        errorMsg.className = "text-danger fw-medium mb-3";
+        errorMsg.textContent = data.error || "Identifiants incorrects";
+        // Reset password field
+        document.getElementById('password').value = '';
+      }
+    } catch (err) {
+      errorMsg.className = "text-danger fw-medium mb-3";
+      errorMsg.textContent = "Erreur de connexion au serveur";
+    }
+  });
+</script>
+
+</body>
+</html>

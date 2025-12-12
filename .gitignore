@@ -1,0 +1,7 @@
+node_modules/
+dist/
+print_history/
+uploads/
+database.sqlite
+.env
+.DS_Store

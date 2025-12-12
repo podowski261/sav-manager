@@ -1,0 +1,253 @@
+<!-- public/interventions.html -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>SAV - Interventions</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* ... (Style mitovy amin'ny ambony ihany) ... */
+    :root { --sidebar-bg: #111827; --sidebar-text: #9ca3af; --accent: #0d6efd; --page-bg: #f5f5f5; --border-color: #e5e7eb; }
+    body { padding-top: 60px; background: var(--page-bg); font-family: 'Poppins', sans-serif; }
+    .app-shell { display: flex; min-height: 100vh; }
+    .app-sidebar { width: 240px; background: var(--sidebar-bg); color: var(--sidebar-text); position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; display: flex; flex-direction: column; }
+    .app-sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:10px; height: 60px; }
+    .logo-circle { width:32px; height:32px; border-radius:50%; background:#f97316; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:18px; }
+    .app-sidebar-nav { padding:12px 0; flex:1; overflow-y:auto; }
+    .app-sidebar-link { display:flex; align-items:center; padding:10px 20px; font-size:14px; color:var(--sidebar-text); text-decoration:none; gap:10px; }
+    .app-sidebar-link:hover { background:#1f2937; color:#fff; }
+    .app-sidebar-link.active { background:var(--accent); color:#fff; }
+    .app-main { flex: 1; margin-left: 240px; }
+    .app-topbar { height:60px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 24px; position: fixed; top: 0; right: 0; left: 240px; z-index: 99; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .app-user-chip { display:inline-flex; align-items:center; padding:4px 10px; background:#eff6ff; border-radius:999px; font-size:12px; color:#1d4ed8; gap:6px; font-weight: 500; }
+    .app-content { padding: 24px; }
+    @media (max-width: 768px) { .app-sidebar { display:none; } .app-main { margin-left: 0; } .app-topbar { left: 0; } }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <div class="app-sidebar-header"><div class="logo-circle">S</div><div style="font-weight:600; color:#fff;">SAV Manager</div></div>
+    <nav style="padding: 12px 0;">
+      <a href="/dashboard.html" class="app-sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i> Clients</a>
+      <a href="/interventions.html" class="app-sidebar-link active"><i class="bi bi-tools"></i> Interventions</a>
+      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-plus-circle"></i> Quick Entry</a>
+      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i> Machines</a>
+      <a href="/users.html" class="app-sidebar-link d-none" id="link-users"><i class="bi bi-person-badge-fill"></i> Utilisateurs</a>
+    </nav>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div style="font-weight:600; font-size:18px;">Interventions</div>
+      <div class="d-flex align-items-center gap-3">
+        <div class="btn-group">
+          <a href="/export/interventions/csv" class="btn btn-sm btn-outline-secondary">CSV</a>
+          <a href="/export/interventions/excel" class="btn btn-sm btn-outline-secondary">Excel</a>
+          <button id="btn-pdf" class="btn btn-sm btn-outline-secondary">PDF</button>
+        </div>
+        <input type="text" id="top-search" class="form-control form-control-sm" placeholder="Rechercher..." style="width: 200px; border-radius: 20px; background: #f9fafb;">
+        <div class="app-user-chip"><i class="bi bi-person-circle"></i> <span id="current-user">User</span></div>
+        <button id="btn-logout" class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right"></i></button>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle" style="font-size: 13px;">
+              <thead class="table-light">
+                <tr>
+                  <th>Code</th>
+                  <th>Client / Machine</th>
+                  <th>Panne</th>
+                  <th>Statut</th>
+                  <th>Date / Historique</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="interventions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal Edit -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <form id="edit-form">
+        <div class="modal-header">
+          <h5 class="modal-title">Modifier Intervention</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="edit-id">
+          <div class="row g-3">
+            <div class="col-md-12 text-muted small mb-2" id="edit-info"></div>
+            
+            <div class="col-md-12">
+              <label class="form-label small fw-bold">Panne Signalée</label>
+              <textarea id="edit-panne" class="form-control" rows="2"></textarea>
+            </div>
+            
+            <!-- NOUVEAU: REMARQUE & SOLUTION -->
+            <div class="col-md-6">
+              <label class="form-label small fw-bold text-primary">Remarque / Diagnostic</label>
+              <textarea id="edit-diag" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-bold text-success">Solution</label>
+              <textarea id="edit-sol" class="form-control" rows="3"></textarea>
+            </div>
+            
+            <div class="col-md-6">
+              <label class="form-label small">Statut</label>
+              <select id="edit-statut" class="form-select">
+                <option value="CONFIRME">Confirmé</option>
+                <option value="EN_COURS">En Cours</option>
+                <option value="TERMINE">Terminé</option>
+                <option value="ANNULE">Annulé</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function checkAuth() {
+    const user = localStorage.getItem('savUserName');
+    if (!user) window.location.href = '/login.html';
+    document.getElementById('current-user').textContent = user;
+    if (localStorage.getItem('savUserRole') === 'ADMIN') document.getElementById('link-users').classList.remove('d-none');
+  }
+  document.getElementById('btn-logout').addEventListener('click', () => { localStorage.clear(); window.location.href = '/login.html'; });
+
+  const badgeClass = { 'CONFIRME': 'bg-primary', 'EN_COURS': 'bg-warning text-dark', 'TERMINE': 'bg-success', 'ANNULE': 'bg-danger' };
+  let allInterventions = [];
+  let modal;
+
+  async function loadInterventions() {
+    try {
+      const res = await fetch('/interventions');
+      allInterventions = await res.json();
+      
+      const [resC, resM] = await Promise.all([fetch('/clients'), fetch('/machines')]);
+      const clients = await resC.json();
+      const machines = await resM.json();
+      const cMap = {}; clients.forEach(c => cMap[c.id] = c);
+      const mMap = {}; machines.forEach(m => mMap[m.id] = m);
+
+      const tbody = document.getElementById('interventions-tbody');
+      tbody.innerHTML = '';
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const filterStatut = urlParams.get('statut');
+      const filterToday = urlParams.get('today');
+      const todayStr = new Date().toISOString().slice(0,10);
+      const userRole = localStorage.getItem('savUserRole');
+
+      allInterventions.forEach(i => {
+        if(filterStatut && i.statut !== filterStatut) return;
+        if(filterToday && !i.created_at.startsWith(todayStr)) return;
+
+        const c = cMap[i.client_id] || { nom: 'Inconnu', telephone: '' };
+        const m = mMap[i.machine_id] || { marque: '', modele: '' };
+        const creator = i.created_by ? `<span class="badge bg-light text-dark border">Par: ${i.created_by}</span>` : '';
+        const updater = (i.updated_by && i.updated_by !== i.created_by) ? `<br><span class="small text-muted">Modif: ${i.updated_by}</span>` : '';
+        const btnDelete = userRole === 'ADMIN' ? 
+          `<button class="btn btn-sm btn-outline-danger" onclick="deleteInt(${i.id})"><i class="bi bi-trash"></i></button>` : '';
+
+        tbody.innerHTML += `
+          <tr>
+            <td><span class="fw-bold text-primary">${i.code}</span></td>
+            <td>
+              <div class="fw-bold">${c.nom}</div>
+              <div class="small text-muted">${m.marque} ${m.modele}</div>
+            </td>
+            <td style="max-width: 200px;">${i.panne_signalee}</td>
+            <td><span class="badge ${badgeClass[i.statut]}">${i.statut}</span></td>
+            <td>
+              <div class="small">${i.created_at.slice(0,16)}</div>
+              ${creator} ${updater}
+            </td>
+            <td class="text-end">
+              <div class="btn-group">
+                <button class="btn btn-sm btn-outline-secondary" onclick="printInt(${i.id})"><i class="bi bi-printer"></i></button>
+                <button class="btn btn-sm btn-outline-primary" onclick="openEdit(${i.id})"><i class="bi bi-pencil"></i></button>
+                ${btnDelete}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    } catch(e) { console.error("Erreur chargement interventions:", e); }
+  }
+
+  window.openEdit = (id) => {
+    const i = allInterventions.find(x => x.id === id);
+    document.getElementById('edit-id').value = id;
+    document.getElementById('edit-panne').value = i.panne_signalee;
+    document.getElementById('edit-diag').value = i.diagnostic || '';
+    document.getElementById('edit-sol').value = i.solution || '';
+    document.getElementById('edit-statut').value = i.statut;
+    document.getElementById('edit-info').textContent = `Intervention ${i.code} - Créée le ${i.created_at}`;
+    modal.show();
+  };
+
+  document.getElementById('edit-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('edit-id').value;
+    const body = {
+      panne_signalee: document.getElementById('edit-panne').value,
+      diagnostic: document.getElementById('edit-diag').value,
+      solution: document.getElementById('edit-sol').value,
+      statut: document.getElementById('edit-statut').value,
+      updated_by: localStorage.getItem('savUserName')
+    };
+    await fetch('/interventions/'+id, { method: 'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+    modal.hide();
+    loadInterventions();
+  });
+
+  window.deleteInt = async (id) => {
+    if(confirm("Supprimer définitivement ce dossier ?")) {
+      await fetch('/interventions/'+id, { method: 'DELETE' });
+      loadInterventions();
+    }
+  };
+
+  window.printInt = (id) => { window.open('/print/ordre/'+id, '_blank'); };
+
+  document.getElementById('top-search').addEventListener('input', (e) => {
+    const term = e.target.value.toLowerCase();
+    document.querySelectorAll('#interventions-tbody tr').forEach(row => {
+      row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
+    });
+  });
+
+  document.getElementById('btn-pdf').addEventListener('click', () => {
+    const ym = new Date().toISOString().slice(0, 7);
+    window.open(`/export/interventions/pdf?month=${ym}`, '_blank');
+  });
+
+  checkAuth();
+  modal = new bootstrap.Modal(document.getElementById('editModal'));
+  loadInterventions();
+</script>
+</body>
+</html>
