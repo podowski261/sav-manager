@@ -1,166 +1,234 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>SAV - Utilisateurs</title>
+  <meta charset="UTF-8"><title>ORION - Utilisateurs</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <style>
-    :root { --sidebar-bg: #111827; --sidebar-bg-active: #1f2937; --sidebar-text: #9ca3af; --accent: #0d6efd; --page-bg: #f5f5f5; --border-color: #e5e7eb; }
-    * { box-sizing: border-box; } html, body { height: 100%; }
-    body { margin: 0; background: var(--page-bg); font-family: 'Poppins', sans-serif; padding-top: 60px; }
-    .app-shell { display: flex; min-height: 100vh; }
-    .app-sidebar { width: 240px; background: var(--sidebar-bg); color: var(--sidebar-text); position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; display: flex; flex-direction: column; }
-    .app-sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:10px; height: 60px; }
-    .logo-circle { width:32px; height:32px; border-radius:50%; background:#f97316; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:18px; }
-    .app-sidebar-nav { padding:12px 0; flex:1; overflow-y:auto; }
-    .app-sidebar-link { display:flex; align-items:center; padding:10px 20px; font-size:14px; color:var(--sidebar-text); text-decoration:none; gap:10px; }
-    .app-sidebar-link:hover { background:var(--sidebar-bg-active); color:#fff; }
-    .app-sidebar-link.active { background:var(--accent); color:#fff; }
-    .app-main { flex: 1; margin-left: 240px; display: flex; flex-direction: column; }
-    .app-topbar { height:60px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 24px; position: fixed; top: 0; right: 0; left: 240px; z-index: 99; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .app-user-chip { display:inline-flex; align-items:center; padding:4px 10px; background:#eff6ff; border-radius:999px; font-size:12px; color:#1d4ed8; gap:6px; font-weight: 500; }
-    .app-content { padding: 24px; }
-    .card-std { background: #fff; border-radius: 12px; border: 1px solid var(--border-color); padding: 20px; }
-    @media (max-width: 768px) { .app-sidebar { display:none; } .app-main { margin-left: 0; } .app-topbar { left: 0; } }
-  </style>
+  <link href="/css/orion.css" rel="stylesheet"/>
 </head>
 <body>
 <div class="app-shell">
+  <!-- SIDEBAR -->
   <aside class="app-sidebar">
-    <div class="app-sidebar-header"><div class="logo-circle">S</div><div style="font-weight:600; color:#fff;">SAV Manager</div></div>
+    <div class="app-sidebar-header"><div class="logo-circle">*</div><div class="app-title">ORION</div></div>
     <nav class="app-sidebar-nav">
-      <a href="/dashboard.html" class="app-sidebar-link"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
-      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i><span>Clients</span></a>
-      <a href="/interventions.html" class="app-sidebar-link"><i class="bi bi-tools"></i><span>Interventions</span></a>
-      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-plus-circle"></i><span>Quick Entry</span></a>
-      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i><span>Machines</span></a>
-      <a href="/users.html" class="app-sidebar-link active"><i class="bi bi-person-badge-fill"></i><span>Utilisateurs</span></a>
-      <a href="/settings.html" class="app-sidebar-link"><i class="bi bi-gear-fill"></i><span>Paramètres</span></a>
+      <a href="/dashboard.html" class="app-sidebar-link"><i class="bi bi-grid-1x2"></i> DASHBOARD</a>
+      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i> CLIENTS</a>
+      <a href="/interventions.html" class="app-sidebar-link"><i class="bi bi-tools"></i> INTERVENTIONS</a>
+      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-lightning"></i> QUICK ENTRY</a>
+      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i> MACHINES</a>
+      <a href="/users.html" class="app-sidebar-link active"><i class="bi bi-shield-lock"></i> ADMIN</a>
+      <a href="/settings.html" class="app-sidebar-link"><i class="bi bi-gear"></i> SETTINGS</a>
     </nav>
   </aside>
 
+  <!-- MAIN -->
   <div class="app-main">
     <header class="app-topbar">
-      <div style="font-weight:600; font-size:18px;">Gestion Utilisateurs</div>
+      <div class="app-topbar-title">GESTION UTILISATEURS</div>
       <div class="d-flex align-items-center gap-3">
         <div class="app-user-chip"><i class="bi bi-person-circle"></i> <span id="current-user">User</span></div>
-        <button id="btn-logout" class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right"></i></button>
+        <button id="btn-logout" class="btn btn-outline-secondary btn-sm">QUITTER</button>
       </div>
     </header>
 
     <main class="app-content">
-      <div class="card-std mb-4">
-        <h5 class="mb-3 text-primary">Ajouter un utilisateur</h5>
+      <!-- FORM AJOUT -->
+      <div class="form-card p-4 mb-4">
+        <h5 class="mb-3 text-white">AJOUTER UN UTILISATEUR</h5>
         <form id="user-form" class="row g-3 align-items-end">
           <div class="col-md-4">
-            <label class="form-label small text-muted">Nom d'utilisateur</label>
-            <input type="text" id="new-username" class="form-control form-control-sm" required>
+            <label class="small text-muted mb-1">IDENTIFIANT</label>
+            <input type="text" id="new-username" class="form-control" required placeholder="Ex: Rija">
           </div>
           <div class="col-md-4">
-            <label class="form-label small text-muted">Mot de passe</label>
-            <input type="text" id="new-password" class="form-control form-control-sm" required>
+            <label class="small text-muted mb-1">MOT DE PASSE</label>
+            <input type="text" id="new-password" class="form-control" required placeholder="******">
           </div>
           <div class="col-md-2">
-            <label class="form-label small text-muted">Rôle</label>
-            <select id="new-role" class="form-select form-select-sm">
-              <option value="TECHNICIEN">Technicien</option>
-              <option value="ADMIN">Admin</option>
+            <label class="small text-muted mb-1">RÔLE</label>
+            <select id="new-role" class="form-select">
+              <option value="TECHNICIEN">TECH</option>
+              <option value="ADMIN">ADMIN</option>
             </select>
           </div>
           <div class="col-md-2">
-            <button type="submit" class="btn btn-primary w-100 btn-sm">Créer</button>
+            <button type="submit" class="btn btn-primary w-100">CRÉER</button>
           </div>
         </form>
-        <div id="msg" class="mt-2 small"></div>
+        <div id="msg" class="mt-2 small text-center"></div>
       </div>
 
-      <div class="card-std">
-        <h5 class="mb-3">Liste des utilisateurs</h5>
-        <table class="table table-hover align-middle mb-0" style="font-size:14px;">
-          <thead class="table-light"><tr><th>ID</th><th>Username</th><th>Rôle</th><th>Date création</th><th>Action</th></tr></thead>
-          <tbody id="users-tbody"></tbody>
-        </table>
+      <!-- LISTE -->
+      <div class="table-card p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>IDENTIFIANT</th>
+                <th>RÔLE</th>
+                <th>DATE CRÉATION</th>
+                <th class="text-end">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
       </div>
     </main>
   </div>
 </div>
 
+<!-- Modal Edit User -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">MODIFIER UTILISATEUR</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form id="edit-form">
+          <input type="hidden" id="edit-id">
+          <div class="mb-3">
+            <label class="small text-muted">IDENTIFIANT</label>
+            <input type="text" id="edit-username" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="small text-muted">MOT DE PASSE (Laisser vide si inchangé)</label>
+            <input type="text" id="edit-password" class="form-control" placeholder="Nouveau mot de passe...">
+          </div>
+          <div class="mb-3">
+            <label class="small text-muted">RÔLE</label>
+            <select id="edit-role" class="form-select">
+              <option value="TECHNICIEN">TECHNICIEN</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          </div>
+          <div class="text-end"><button type="submit" class="btn btn-primary">ENREGISTRER</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  function checkAuth() {
-    const user = localStorage.getItem('savUserName');
-    if (!user) window.location.href = '/login.html';
-    if (localStorage.getItem('savUserRole') !== 'ADMIN') { alert("Réservé Admin"); window.location.href='/dashboard.html'; }
-    document.getElementById('current-user').textContent = user;
+  // SECURITY CHECK
+  if(localStorage.getItem('savUserRole') !== 'ADMIN') {
+    alert("Accès réservé aux Administrateurs.");
+    window.location.href = '/dashboard.html';
   }
-  document.getElementById('btn-logout').addEventListener('click', () => { localStorage.clear(); window.location.href = '/login.html'; });
+
+  let allUsers = [];
+  let modal;
 
   async function loadUsers() {
     try {
       const res = await fetch('/users');
-      const users = await res.json();
-      const tbody = document.getElementById('users-tbody');
-      tbody.innerHTML = '';
+      const data = await res.json();
       
-      users.forEach(u => {
-        // Tsy avela fafana ny admin principale (id 1)
-        const btnDelete = u.id === 1 ? '<span class="text-muted small">Super Admin</span>' : 
-          `<button class="btn btn-sm btn-outline-danger py-0" onclick="deleteUser(${u.id})">Suppr.</button>`;
+      // Sécurité raha toa ka tsy Array no miverina
+      allUsers = Array.isArray(data) ? data : [];
+      
+      const tbody = document.getElementById('users-tbody');
+      tbody.innerHTML = allUsers.map(u => {
+        const roleBadge = u.role === 'ADMIN' 
+          ? `<span class="badge" style="background:rgba(239,68,68,0.2); color:#f87171; border:1px solid #f87171">ADMIN</span>`
+          : `<span class="badge" style="background:rgba(59,130,246,0.2); color:#60a5fa; border:1px solid #60a5fa">TECH</span>`;
         
-        const dateStr = u.created_at ? u.created_at.slice(0,10) : '';
+        const dateStr = u.created_at ? u.created_at.slice(0,10) : '-';
+        
+        // Tsy avela fafana ny Admin Principal (ID 1)
+        const actions = u.id === 1 
+          ? '<span class="text-muted small">--</span>' 
+          : `
+            <button class="btn btn-sm text-primary" onclick="edit(${u.id})"><i class="bi bi-pencil-square"></i></button>
+            <button class="btn btn-sm text-danger" onclick="del(${u.id})"><i class="bi bi-trash"></i></button>
+          `;
 
-        tbody.innerHTML += `
+        return `
           <tr>
             <td>${u.id}</td>
-            <td class="fw-bold">${u.username}</td>
-            <td><span class="badge ${u.role === 'ADMIN' ? 'bg-danger' : 'bg-info'}">${u.role}</span></td>
-            <td>${dateStr}</td>
-            <td>${btnDelete}</td>
+            <td class="fw-bold text-white">${u.username}</td>
+            <td>${roleBadge}</td>
+            <td class="text-muted">${dateStr}</td>
+            <td class="text-end">${actions}</td>
           </tr>
         `;
-      });
-    } catch(e) {
-      console.error(e);
+      }).join('');
+    } catch (e) {
+      console.error("Erreur chargement users:", e);
     }
   }
 
+  // AJOUT USER
   document.getElementById('user-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const username = document.getElementById('new-username').value;
-    const password = document.getElementById('new-password').value;
-    const role = document.getElementById('new-role').value;
     const msg = document.getElementById('msg');
+    
+    const body = {
+      username: document.getElementById('new-username').value,
+      password: document.getElementById('new-password').value,
+      role: document.getElementById('new-role').value
+    };
 
     try {
       const res = await fetch('/users', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({username, password, role})
+        body: JSON.stringify(body)
       });
-      
-      const data = await res.json();
-
       if(res.ok) {
         document.getElementById('user-form').reset();
         loadUsers();
-        msg.innerHTML = '<span class="text-success fw-bold">Utilisateur ajouté avec succès !</span>';
+        msg.innerHTML = '<span class="text-success">Utilisateur ajouté !</span>';
       } else {
-        msg.innerHTML = `<span class="text-danger">Erreur: ${data.error}</span>`;
+        msg.innerHTML = '<span class="text-danger">Erreur (Nom déjà pris ?)</span>';
       }
-    } catch(err) {
-      msg.innerHTML = '<span class="text-danger">Erreur réseau</span>';
+    } catch {
+      msg.textContent = 'Erreur réseau';
     }
   });
 
-  async function deleteUser(id) {
-    if(confirm('Hamafa ity utilisateur ity tokoa ve ianao?')) {
-      await fetch('/users/' + id, { method: 'DELETE' });
+  // EDIT USER
+  window.edit = (id) => {
+    const u = allUsers.find(x => x.id === id);
+    if(!u) return;
+    document.getElementById('edit-id').value = u.id;
+    document.getElementById('edit-username').value = u.username;
+    document.getElementById('edit-password').value = ''; // Password vide par défaut
+    document.getElementById('edit-role').value = u.role;
+    modal.show();
+  };
+
+  document.getElementById('edit-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = document.getElementById('edit-id').value;
+    const body = {
+      username: document.getElementById('edit-username').value,
+      role: document.getElementById('edit-role').value
+    };
+    const pass = document.getElementById('edit-password').value;
+    if(pass) body.password = pass;
+
+    await fetch('/users/'+id, {
+      method: 'PATCH',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body)
+    });
+    modal.hide();
+    loadUsers();
+  });
+
+  // DELETE USER
+  window.del = async (id) => {
+    if(confirm('Supprimer cet utilisateur ?')) {
+      await fetch('/users/'+id, { method: 'DELETE' });
       loadUsers();
     }
-  }
+  };
 
-  checkAuth();
+  modal = new bootstrap.Modal(document.getElementById('editModal'));
   loadUsers();
 </script>
 </body>

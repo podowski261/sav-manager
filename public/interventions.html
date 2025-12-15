@@ -1,253 +1,294 @@
-<!-- public/interventions.html -->
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>SAV - Interventions</title>
+  <meta charset="UTF-8"><title>ORION - Interventions</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="/css/orion.css" rel="stylesheet"/>
   <style>
-    /* ... (Style mitovy amin'ny ambony ihany) ... */
-    :root { --sidebar-bg: #111827; --sidebar-text: #9ca3af; --accent: #0d6efd; --page-bg: #f5f5f5; --border-color: #e5e7eb; }
-    body { padding-top: 60px; background: var(--page-bg); font-family: 'Poppins', sans-serif; }
-    .app-shell { display: flex; min-height: 100vh; }
-    .app-sidebar { width: 240px; background: var(--sidebar-bg); color: var(--sidebar-text); position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; display: flex; flex-direction: column; }
-    .app-sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:10px; height: 60px; }
-    .logo-circle { width:32px; height:32px; border-radius:50%; background:#f97316; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:18px; }
-    .app-sidebar-nav { padding:12px 0; flex:1; overflow-y:auto; }
-    .app-sidebar-link { display:flex; align-items:center; padding:10px 20px; font-size:14px; color:var(--sidebar-text); text-decoration:none; gap:10px; }
-    .app-sidebar-link:hover { background:#1f2937; color:#fff; }
-    .app-sidebar-link.active { background:var(--accent); color:#fff; }
-    .app-main { flex: 1; margin-left: 240px; }
-    .app-topbar { height:60px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 24px; position: fixed; top: 0; right: 0; left: 240px; z-index: 99; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .app-user-chip { display:inline-flex; align-items:center; padding:4px 10px; background:#eff6ff; border-radius:999px; font-size:12px; color:#1d4ed8; gap:6px; font-weight: 500; }
-    .app-content { padding: 24px; }
-    @media (max-width: 768px) { .app-sidebar { display:none; } .app-main { margin-left: 0; } .app-topbar { left: 0; } }
+    /* STYLE MODAL DETAILS */
+    .detail-label { font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+    .detail-value { font-size: 14px; color: #fff; font-weight: 500; border-bottom: 1px solid #333; padding-bottom: 5px; margin-bottom: 15px; }
+    .row-clickable { cursor: pointer; transition: background 0.2s; }
+    .row-clickable:hover td { background-color: #1a1a1a !important; }
   </style>
 </head>
 <body>
 <div class="app-shell">
   <aside class="app-sidebar">
-    <div class="app-sidebar-header"><div class="logo-circle">S</div><div style="font-weight:600; color:#fff;">SAV Manager</div></div>
-    <nav style="padding: 12px 0;">
-      <a href="/dashboard.html" class="app-sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
-      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i> Clients</a>
-      <a href="/interventions.html" class="app-sidebar-link active"><i class="bi bi-tools"></i> Interventions</a>
-      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-plus-circle"></i> Quick Entry</a>
-      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i> Machines</a>
-      <a href="/users.html" class="app-sidebar-link d-none" id="link-users"><i class="bi bi-person-badge-fill"></i> Utilisateurs</a>
+    <div class="app-sidebar-header"><div class="logo-circle">*</div><div class="app-title">ORION</div></div>
+    <nav class="app-sidebar-nav">
+      <a href="/dashboard.html" class="app-sidebar-link"><i class="bi bi-grid-1x2"></i> DASHBOARD</a>
+      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i> CLIENTS</a>
+      <a href="/interventions.html" class="app-sidebar-link active"><i class="bi bi-tools"></i> INTERVENTIONS</a>
+      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-lightning"></i> QUICK ENTRY</a>
+      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i> MACHINES</a>
+      <a href="/users.html" class="app-sidebar-link d-none" id="link-users"><i class="bi bi-shield-lock"></i> ADMIN</a>
+      <a href="/settings.html" class="app-sidebar-link"><i class="bi bi-gear"></i> SETTINGS</a>
     </nav>
   </aside>
 
   <div class="app-main">
     <header class="app-topbar">
-      <div style="font-weight:600; font-size:18px;">Interventions</div>
+      <div class="app-topbar-title">INTERVENTIONS</div>
       <div class="d-flex align-items-center gap-3">
         <div class="btn-group">
-          <a href="/export/interventions/csv" class="btn btn-sm btn-outline-secondary">CSV</a>
-          <a href="/export/interventions/excel" class="btn btn-sm btn-outline-secondary">Excel</a>
-          <button id="btn-pdf" class="btn btn-sm btn-outline-secondary">PDF</button>
+          <button class="btn btn-outline-secondary btn-sm" onclick="location.href='/export/interventions/excel'">EXCEL</button>
+          <button class="btn btn-outline-secondary btn-sm" onclick="location.href='/export/interventions/pdf'">PDF</button>
         </div>
-        <input type="text" id="top-search" class="form-control form-control-sm" placeholder="Rechercher..." style="width: 200px; border-radius: 20px; background: #f9fafb;">
+        <input type="text" id="search" class="form-control form-control-sm" placeholder="Recherche..." style="width:200px;">
+        <div class="icon-btn" onclick="toggleChat()"><i class="bi bi-chat-dots"></i></div>
+        <div class="icon-btn" onclick="showNotifs()"><i class="bi bi-bell"></i><span class="badge-notif d-none" id="notif-badge"></span></div>
         <div class="app-user-chip"><i class="bi bi-person-circle"></i> <span id="current-user">User</span></div>
-        <button id="btn-logout" class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right"></i></button>
+        <button id="btn-logout" class="btn btn-outline-secondary btn-sm">QUITTER</button>
       </div>
     </header>
 
     <main class="app-content">
-      <div class="card border-0 shadow-sm">
-        <div class="card-body p-0">
-          <div class="table-responsive">
-            <table class="table table-hover mb-0 align-middle" style="font-size: 13px;">
-              <thead class="table-light">
-                <tr>
-                  <th>Code</th>
-                  <th>Client / Machine</th>
-                  <th>Panne</th>
-                  <th>Statut</th>
-                  <th>Date / Historique</th>
-                  <th class="text-end">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="interventions-tbody"></tbody>
-            </table>
-          </div>
+      <div class="table-card p-0">
+        <div class="table-responsive" style="max-height: 700px;">
+          <table class="table table-hover mb-0 align-middle">
+            <thead>
+              <tr>
+                <th>CODE</th><th>CLIENT / MACHINE</th><th>PANNE</th><th>STATUT</th><th>DATE / INFO</th><th class="text-end">ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="interventions-tbody"></tbody>
+          </table>
         </div>
       </div>
     </main>
   </div>
 </div>
 
-<!-- Modal Edit -->
-<div class="modal fade" id="editModal" tabindex="-1">
-  <div class="modal-dialog modal-lg">
+<!-- MODAL DETAILS (CONSULTATION) -->
+<div class="modal fade" id="detailsModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
-      <form id="edit-form">
-        <div class="modal-header">
-          <h5 class="modal-title">Modifier Intervention</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <input type="hidden" id="edit-id">
-          <div class="row g-3">
-            <div class="col-md-12 text-muted small mb-2" id="edit-info"></div>
+      <div class="modal-header"><h5 class="modal-title">FICHE INTERVENTION</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6 border-end border-secondary">
+            <h6 class="text-primary mb-3" style="font-family:'Orbitron'">CLIENT</h6>
+            <div class="detail-label">NOM</div><div class="detail-value" id="det-nom"></div>
+            <div class="detail-label">TÉLÉPHONE</div><div class="detail-value" id="det-tel"></div>
             
-            <div class="col-md-12">
-              <label class="form-label small fw-bold">Panne Signalée</label>
-              <textarea id="edit-panne" class="form-control" rows="2"></textarea>
+            <h6 class="text-primary mb-3 mt-4" style="font-family:'Orbitron'">MACHINE</h6>
+            <div class="row">
+              <div class="col-6"><div class="detail-label">MARQUE/MODÈLE</div><div class="detail-value" id="det-modele"></div></div>
+              <div class="col-6"><div class="detail-label">N° SÉRIE</div><div class="detail-value" id="det-sn"></div></div>
             </div>
-            
-            <!-- NOUVEAU: REMARQUE & SOLUTION -->
-            <div class="col-md-6">
-              <label class="form-label small fw-bold text-primary">Remarque / Diagnostic</label>
-              <textarea id="edit-diag" class="form-control" rows="3"></textarea>
+            <div class="detail-label">CONFIG (CPU/RAM/STOCK)</div><div class="detail-value" id="det-config"></div>
+            <div class="detail-label">ACCESSOIRES</div><div class="detail-value" id="det-acc"></div>
+            <div class="detail-label">DATE ACHAT</div><div class="detail-value" id="det-achat"></div>
+          </div>
+          <div class="col-md-6 ps-4">
+            <h6 class="text-primary mb-3" style="font-family:'Orbitron'">DÉTAILS</h6>
+            <div class="row">
+              <div class="col-6"><div class="detail-label">CODE</div><div class="detail-value text-warning" id="det-code"></div></div>
+              <div class="col-6"><div class="detail-label">STATUT</div><div class="detail-value" id="det-statut"></div></div>
             </div>
-            <div class="col-md-6">
-              <label class="form-label small fw-bold text-success">Solution</label>
-              <textarea id="edit-sol" class="form-control" rows="3"></textarea>
-            </div>
-            
-            <div class="col-md-6">
-              <label class="form-label small">Statut</label>
-              <select id="edit-statut" class="form-select">
-                <option value="CONFIRME">Confirmé</option>
-                <option value="EN_COURS">En Cours</option>
-                <option value="TERMINE">Terminé</option>
-                <option value="ANNULE">Annulé</option>
-              </select>
-            </div>
+            <div class="detail-label">PANNE SIGNALÉE</div><div class="detail-value" id="det-panne"></div>
+            <div class="detail-label">DIAGNOSTIC / REMARQUE</div><div class="detail-value text-info" id="det-diag"></div>
+            <div class="detail-label">SOLUTION</div><div class="detail-value text-success" id="det-sol"></div>
+            <div class="detail-label mt-4">HISTORIQUE</div><div class="small text-muted" id="det-hist"></div>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-primary">Enregistrer</button>
-        </div>
-      </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" onclick="printIntFromModal()">IMPRIMER</button>
+        <button class="btn btn-primary" onclick="switchToEdit()">MODIFIER</button>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- MODAL EDIT (MODIFICATION) -->
+<div class="modal fade" id="editModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">MODIFICATION</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form id="edit-form">
+          <input type="hidden" id="edit-id"><input type="hidden" id="edit-machine-id">
+          
+          <!-- ADMIN ZONE -->
+          <div class="p-3 mb-3 border border-danger rounded d-none" id="admin-zone" style="background:#1a0505">
+            <label class="text-danger small fw-bold mb-2">ZONE ADMIN</label>
+            <div class="row">
+              <div class="col-6"><label class="small text-muted">DATE CRÉATION</label><input type="datetime-local" id="edit-date-creation" class="form-control" style="color-scheme:dark"></div>
+              <div class="col-6"><label class="small text-muted">DATE ACHAT (Machine)</label><input type="date" id="edit-date-achat" class="form-control" style="color-scheme:dark"></div>
+            </div>
+          </div>
+
+          <div class="text-muted small mb-3" id="edit-info"></div>
+          <div class="mb-3"><label class="small text-muted fw-bold">PANNE</label><textarea id="edit-panne" class="form-control" rows="2"></textarea></div>
+          <div class="row">
+            <div class="col-6 mb-3"><label class="small text-muted fw-bold">DIAGNOSTIC</label><textarea id="edit-diag" class="form-control" rows="3"></textarea></div>
+            <div class="col-6 mb-3"><label class="small text-muted fw-bold">SOLUTION</label><textarea id="edit-sol" class="form-control" rows="3"></textarea></div>
+          </div>
+          <div class="mb-3"><label class="small text-muted fw-bold">STATUT</label>
+            <select id="edit-statut" class="form-select">
+              <option value="CONFIRME">CONFIRME</option>
+              <option value="EN_COURS">EN COURS</option>
+              <option value="TERMINE">TERMINE</option>
+              <option value="LIVREE">LIVREE</option>
+              <option value="ANNULE">ANNULE</option>
+            </select>
+          </div>
+          <div class="text-end"><button type="submit" class="btn btn-primary">ENREGISTRER</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="chat-drawer" id="chat-drawer"><div class="chat-header"><span>MESSAGERIE</span><button class="btn-close btn-close-white" onclick="toggleChat()"></button></div><div class="chat-body" id="chat-box"></div><div class="chat-footer"><form id="chat-form" class="d-flex gap-2"><input id="chat-input" class="form-control form-control-sm" placeholder="Message..."><button class="btn btn-primary btn-sm"><i class="bi bi-send"></i></button></form></div></div>
+<div class="modal fade" id="notifModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">NOTIFICATIONS</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body" id="notif-list">Rien à signaler.</div></div></div></div>
+
+<script src="/js/app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  function checkAuth() {
-    const user = localStorage.getItem('savUserName');
-    if (!user) window.location.href = '/login.html';
-    document.getElementById('current-user').textContent = user;
-    if (localStorage.getItem('savUserRole') === 'ADMIN') document.getElementById('link-users').classList.remove('d-none');
+  let allInt=[]; let currentInterventionId=null;
+  const detailsModal = new bootstrap.Modal(document.getElementById('detailsModal'));
+  const editModal = new bootstrap.Modal(document.getElementById('editModal'));
+
+  function badge(s) {
+    let c='#333', t='#ccc';
+    if(s==='CONFIRME') {c='rgba(59,130,246,0.2)'; t='#60a5fa';}
+    if(s==='EN_COURS') {c='rgba(245,158,11,0.2)'; t='#fbbf24';}
+    if(s==='TERMINE') {c='rgba(34,197,94,0.2)'; t='#4ade80';}
+    if(s==='LIVREE') {c='rgba(6,182,212,0.2)'; t='#22d3ee';}
+    if(s==='ANNULE') {c='rgba(239,68,68,0.2)'; t='#f87171';}
+    return `<span class="badge" style="background:${c};color:${t}; border:1px solid ${t}">${s}</span>`;
   }
-  document.getElementById('btn-logout').addEventListener('click', () => { localStorage.clear(); window.location.href = '/login.html'; });
 
-  const badgeClass = { 'CONFIRME': 'bg-primary', 'EN_COURS': 'bg-warning text-dark', 'TERMINE': 'bg-success', 'ANNULE': 'bg-danger' };
-  let allInterventions = [];
-  let modal;
-
-  async function loadInterventions() {
+  async function load() {
     try {
-      const res = await fetch('/interventions');
-      allInterventions = await res.json();
-      
-      const [resC, resM] = await Promise.all([fetch('/clients'), fetch('/machines')]);
-      const clients = await resC.json();
-      const machines = await resM.json();
-      const cMap = {}; clients.forEach(c => cMap[c.id] = c);
-      const mMap = {}; machines.forEach(m => mMap[m.id] = m);
+      const [ri, rc, rm, rcfg] = await Promise.all([fetch('/interventions'), fetch('/clients'), fetch('/machines'), fetch('/config')]);
+      allInt = await ri.json();
+      const clients = await rc.json(); const machines = await rm.json(); const config = await rcfg.json();
+      const joursGar = config.jours_garantie || 30;
+      const cmap={}; clients.forEach(x=>cmap[x.id]=x); const mmap={}; machines.forEach(x=>mmap[x.id]=x);
 
-      const tbody = document.getElementById('interventions-tbody');
-      tbody.innerHTML = '';
+      const params=new URLSearchParams(window.location.search);
+      const fStat=params.get('statut'); const fToday=params.get('today'); const fGar=params.get('garantie');
+      const todayStr=new Date().toISOString().slice(0,10);
 
-      const urlParams = new URLSearchParams(window.location.search);
-      const filterStatut = urlParams.get('statut');
-      const filterToday = urlParams.get('today');
-      const todayStr = new Date().toISOString().slice(0,10);
-      const userRole = localStorage.getItem('savUserRole');
+      document.getElementById('interventions-tbody').innerHTML = allInt.map(i => {
+        if(fStat && i.statut!==fStat) return '';
+        if(fToday && (!i.created_at || !i.created_at.startsWith(todayStr))) return '';
 
-      allInterventions.forEach(i => {
-        if(filterStatut && i.statut !== filterStatut) return;
-        if(filterToday && !i.created_at.startsWith(todayStr)) return;
+        const c = cmap[i.client_id] || {nom:'?',telephone:''};
+        const m = mmap[i.machine_id] || {marque:'',modele:'',date_achat:null};
 
-        const c = cMap[i.client_id] || { nom: 'Inconnu', telephone: '' };
-        const m = mMap[i.machine_id] || { marque: '', modele: '' };
-        const creator = i.created_by ? `<span class="badge bg-light text-dark border">Par: ${i.created_by}</span>` : '';
-        const updater = (i.updated_by && i.updated_by !== i.created_by) ? `<br><span class="small text-muted">Modif: ${i.updated_by}</span>` : '';
-        const btnDelete = userRole === 'ADMIN' ? 
-          `<button class="btn btn-sm btn-outline-danger" onclick="deleteInt(${i.id})"><i class="bi bi-trash"></i></button>` : '';
+        if(fGar) {
+          let isSav=false;
+          if(m.date_achat) { if((new Date()-new Date(m.date_achat))/(86400000) <= joursGar) isSav=true; }
+          if(fGar==='sav' && !isSav) return '';
+          if(fGar==='hors' && isSav) return '';
+        }
 
-        tbody.innerHTML += `
-          <tr>
-            <td><span class="fw-bold text-primary">${i.code}</span></td>
-            <td>
-              <div class="fw-bold">${c.nom}</div>
-              <div class="small text-muted">${m.marque} ${m.modele}</div>
-            </td>
-            <td style="max-width: 200px;">${i.panne_signalee}</td>
-            <td><span class="badge ${badgeClass[i.statut]}">${i.statut}</span></td>
-            <td>
-              <div class="small">${i.created_at.slice(0,16)}</div>
-              ${creator} ${updater}
-            </td>
-            <td class="text-end">
-              <div class="btn-group">
-                <button class="btn btn-sm btn-outline-secondary" onclick="printInt(${i.id})"><i class="bi bi-printer"></i></button>
-                <button class="btn btn-sm btn-outline-primary" onclick="openEdit(${i.id})"><i class="bi bi-pencil"></i></button>
-                ${btnDelete}
-              </div>
-            </td>
-          </tr>
-        `;
-      });
-    } catch(e) { console.error("Erreur chargement interventions:", e); }
+        let badgeGar = `<span class="badge" style="background:rgba(100,100,100,0.2); color:#888; border:1px solid #555; font-size:9px; margin-left:5px">RÉP</span>`;
+        if(m.date_achat) {
+           const diff = (new Date()-new Date(m.date_achat))/(86400000);
+           if(diff <= joursGar) badgeGar = `<span class="badge" style="background:rgba(139,92,246,0.2); color:#a78bfa; border:1px solid #a78bfa; font-size:9px; margin-left:5px">GAR</span>`;
+           else badgeGar = `<span class="badge" style="background:rgba(100,100,100,0.2); color:#888; border:1px solid #555; font-size:9px; margin-left:5px">HORS</span>`;
+        }
+
+        const hist = i.created_by ? `<div class="small text-muted">Par: ${i.created_by}</div>` : '';
+        const delBtn = localStorage.getItem('savUserRole')==='ADMIN' ? `<button class="btn btn-sm text-danger" onclick="del(${i.id}, event)"><i class="bi bi-trash"></i></button>` : '';
+
+        return `<tr onclick="openDetails(${i.id})" class="row-clickable">
+          <td class="fw-bold text-white">${i.code}</td>
+          <td><div class="fw-bold text-white">${c.nom}</div><div class="small text-muted">${m.marque} ${m.modele} ${badgeGar}</div></td>
+          <td style="max-width:200px" class="small text-light">${i.panne_signalee}</td>
+          <td>${badge(i.statut)}</td>
+          <td><div class="small text-muted">${i.created_at?i.created_at.slice(0,16):'-'}</div>${hist}</td>
+          <td class="text-end" onclick="event.stopPropagation()">
+            <button class="btn btn-sm text-secondary" onclick="printInt(${i.id})"><i class="bi bi-printer"></i></button>
+            <button class="btn btn-sm text-primary" onclick="openEdit(${i.id})"><i class="bi bi-pencil-square"></i></button>
+            ${delBtn}
+          </td>
+        </tr>`;
+      }).join('');
+    } catch(e) { console.error("Erreur", e); }
   }
 
-  window.openEdit = (id) => {
-    const i = allInterventions.find(x => x.id === id);
+  // DETAILS
+  window.openDetails = async (id) => {
+    currentInterventionId = id;
+    const [ri, rc, rm] = await Promise.all([fetch('/interventions'), fetch('/clients'), fetch('/machines')]);
+    const ints = await ri.json(); const cl = await rc.json(); const ma = await rm.json();
+    const i = ints.find(x => x.id === id); const c = cl.find(x => x.id === i.client_id); const m = ma.find(x => x.id === i.machine_id);
+
+    document.getElementById('det-nom').textContent = c.nom; document.getElementById('det-tel').textContent = c.telephone;
+    document.getElementById('det-modele').textContent = `${m.marque} ${m.modele}`;
+    document.getElementById('det-sn').textContent = m.numero_serie;
+    document.getElementById('det-config').textContent = `${m.cpu||'-'} / ${m.ram||'-'} / ${m.stockage||'-'}`;
+    document.getElementById('det-acc').textContent = i.accessoires||'-'; document.getElementById('det-achat').textContent = m.date_achat||'-';
+    document.getElementById('det-code').textContent = i.code; document.getElementById('det-statut').innerHTML = badge(i.statut);
+    document.getElementById('det-panne').textContent = i.panne_signalee; document.getElementById('det-diag').textContent = i.diagnostic||'-';
+    document.getElementById('det-sol').textContent = i.solution||'-'; document.getElementById('det-hist').textContent = `Créé: ${i.created_at} (${i.created_by}) | Modif: ${i.updated_at||'-'} (${i.updated_by||'-'})`;
+    detailsModal.show();
+  };
+  window.switchToEdit = () => { detailsModal.hide(); openEdit(currentInterventionId); };
+  window.printIntFromModal = () => window.open('/print/ordre/'+currentInterventionId, '_blank');
+
+  // EDIT
+  window.openEdit = async (id) => {
+    const [ri, rm] = await Promise.all([fetch('/interventions'), fetch('/machines')]);
+    const ints = await ri.json(); const macs = await rm.json();
+    const i = ints.find(x => x.id === id); const m = macs.find(x => x.id === i.machine_id);
+
     document.getElementById('edit-id').value = id;
+    document.getElementById('edit-machine-id').value = i.machine_id;
     document.getElementById('edit-panne').value = i.panne_signalee;
-    document.getElementById('edit-diag').value = i.diagnostic || '';
-    document.getElementById('edit-sol').value = i.solution || '';
+    document.getElementById('edit-diag').value = i.diagnostic||'';
+    document.getElementById('edit-sol').value = i.solution||'';
     document.getElementById('edit-statut').value = i.statut;
-    document.getElementById('edit-info').textContent = `Intervention ${i.code} - Créée le ${i.created_at}`;
-    modal.show();
+    document.getElementById('edit-info').textContent = `Dossier ${i.code}`;
+
+    const adminBox = document.getElementById('admin-zone');
+    if(localStorage.getItem('savUserRole') === 'ADMIN') {
+        adminBox.classList.remove('d-none');
+        if(i.created_at) document.getElementById('edit-date-creation').value = i.created_at.replace(' ', 'T').slice(0,16);
+        document.getElementById('edit-date-achat').value = m ? m.date_achat : '';
+    } else { adminBox.classList.add('d-none'); }
+    editModal.show();
   };
 
   document.getElementById('edit-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const id = document.getElementById('edit-id').value;
-    const body = {
-      panne_signalee: document.getElementById('edit-panne').value,
-      diagnostic: document.getElementById('edit-diag').value,
-      solution: document.getElementById('edit-sol').value,
-      statut: document.getElementById('edit-statut').value,
-      updated_by: localStorage.getItem('savUserName')
+    const machId = document.getElementById('edit-machine-id').value;
+    const dateCrea = document.getElementById('edit-date-creation').value;
+    const dateAch = document.getElementById('edit-date-achat').value;
+    const isAdmin = localStorage.getItem('savUserRole') === 'ADMIN';
+
+    const bodyInt = { 
+      panne_signalee: document.getElementById('edit-panne').value, diagnostic: document.getElementById('edit-diag').value, 
+      solution: document.getElementById('edit-sol').value, statut: document.getElementById('edit-statut').value, 
+      updated_by: localStorage.getItem('savUserName') 
     };
-    await fetch('/interventions/'+id, { method: 'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
-    modal.hide();
-    loadInterventions();
-  });
+    if(isAdmin && dateCrea) bodyInt.created_at = dateCrea.replace('T', ' ') + ':00';
 
-  window.deleteInt = async (id) => {
-    if(confirm("Supprimer définitivement ce dossier ?")) {
-      await fetch('/interventions/'+id, { method: 'DELETE' });
-      loadInterventions();
+    await fetch('/interventions/'+id, {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(bodyInt)});
+    if(isAdmin && machId && dateAch) {
+        await fetch('/machines/'+machId, {method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({date_achat: dateAch})}); // Mila Route PATCH machine ao amin'ny index.js (Ampio raha tsy mbola misy)
     }
-  };
-
-  window.printInt = (id) => { window.open('/print/ordre/'+id, '_blank'); };
-
-  document.getElementById('top-search').addEventListener('input', (e) => {
-    const term = e.target.value.toLowerCase();
-    document.querySelectorAll('#interventions-tbody tr').forEach(row => {
-      row.style.display = row.innerText.toLowerCase().includes(term) ? '' : 'none';
-    });
+    editModal.hide(); load();
   });
 
-  document.getElementById('btn-pdf').addEventListener('click', () => {
-    const ym = new Date().toISOString().slice(0, 7);
-    window.open(`/export/interventions/pdf?month=${ym}`, '_blank');
+  window.del=async(id, e)=>{ if(e) e.stopPropagation(); if(confirm('Supprimer ?')) { await fetch('/interventions/'+id,{method:'DELETE'}); load(); }};
+  window.printInt=(id)=>{ window.open('/print/ordre/'+id,'_blank'); };
+  
+  document.getElementById('search').addEventListener('input', e => {
+    const t = e.target.value.toLowerCase();
+    document.querySelectorAll('tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(t)?'':'none');
   });
 
-  checkAuth();
-  modal = new bootstrap.Modal(document.getElementById('editModal'));
-  loadInterventions();
+  load();
 </script>
 </body>
 </html>

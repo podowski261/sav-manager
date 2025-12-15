@@ -1,273 +1,223 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>SAV - Dashboard</title>
+  <meta charset="UTF-8"><title>ORION - Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link href="/css/orion.css" rel="stylesheet"/>
   <style>
-    :root { --sidebar-bg: #111827; --sidebar-bg-active: #1f2937; --sidebar-text: #9ca3af; --accent: #0d6efd; --page-bg: #f5f5f5; --border-color: #e5e7eb; }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body { margin: 0; background: var(--page-bg); font-family: 'Poppins', sans-serif; padding-top: 60px; }
-    .app-shell { display: flex; min-height: 100vh; }
+    /* STYLE COMPACT */
+    .card-stat {
+      padding: 12px 15px; 
+      min-height: 90px;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; overflow: hidden;
+      cursor: pointer; transition: 0.2s;
+    }
+    .card-stat:hover { transform: translateY(-3px); }
     
-    /* SIDEBAR */
-    .app-sidebar { width: 240px; background: var(--sidebar-bg); color: var(--sidebar-text); display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; }
-    .app-sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:10px; height: 60px; }
-    .logo-circle { width:32px; height:32px; border-radius:50%; background:#f97316; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:18px; }
-    .app-sidebar-nav { padding:12px 0; flex:1; overflow-y:auto; }
-    .app-sidebar-section-title { font-size:11px; text-transform:uppercase; padding:8px 20px; color:#6b7280; }
-    .app-sidebar-link { display:flex; align-items:center; padding:10px 20px; font-size:14px; color:var(--sidebar-text); text-decoration:none; gap:10px; }
-    .app-sidebar-link:hover { background:var(--sidebar-bg-active); color:#fff; }
-    .app-sidebar-link.active { background:var(--accent); color:#fff; }
+    .stat-value { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 2px; line-height: 1; }
+    .stat-label { font-size: 10px; text-transform: uppercase; color: #aaa !important; letter-spacing: 1px; font-weight: 600; }
+    .stat-sub { font-size: 9px; color: #666; font-style: italic; margin-top: 4px; }
     
-    /* MAIN */
-    .app-main { flex: 1; margin-left: 240px; display: flex; flex-direction: column; }
-    .app-topbar { height:60px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 24px; position: fixed; top: 0; right: 0; left: 240px; z-index: 99; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .app-user-chip { display:inline-flex; align-items:center; padding:4px 10px; background:#eff6ff; border-radius:999px; font-size:12px; color:#1d4ed8; gap:6px; font-weight: 500; }
-    .app-content { padding:24px; }
-    
-    /* CARDS DASHBOARD */
-    .card-quickstat { background: #fff; border-radius: 12px; border: 1px solid var(--border-color); padding: 16px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.2s; }
-    .card-quickstat:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
-    .card-quickstat-label { font-size: 11px; text-transform: uppercase; color: #6b7280; font-weight: 500; }
-    .card-quickstat-value { font-size: 24px; font-weight: 600; color: #111827; }
-    .card-quickstat-sub { font-size: 12px; color: #6b7280; }
-    .card-quickstat.quick-entry { background: linear-gradient(135deg, #2563eb, #3b82f6); color: white; border: none; align-items: center; justify-content: center; text-align: center; }
-    
-    .card-dashboard { background: #fff; border-radius: 12px; border: 1px solid var(--border-color); padding: 20px; height: 100%; }
-    .card-dashboard-title { font-size: 15px; font-weight: 600; color: #111827; margin-bottom: 15px; }
+    .card-header-custom { font-size: 12px; font-weight: 700; text-transform: uppercase; color: #fff; margin-bottom: 15px; letter-spacing: 1px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+    .chart-container { height: 160px; width: 100%; position: relative; }
+    .g-2 { --bs-gutter-x: 0.5rem; --bs-gutter-y: 0.5rem; }
 
-    @media (max-width: 768px) { .app-sidebar { display:none; } .app-main { margin-left: 0; } .app-topbar { left: 0; } }
+    /* BOUTON GLOW (TOERANA: TOPBAR) */
+    .btn-glow {
+      background: #fff; color: #000; border: none; font-weight: 800; font-family: 'Orbitron', sans-serif;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3); transition: 0.3s;
+      display: flex; align-items: center; gap: 8px; padding: 8px 25px; border-radius: 4px;
+      letter-spacing: 1px;
+    }
+    .btn-glow:hover {
+      background: #2563eb; color: #fff; box-shadow: 0 0 20px rgba(37, 99, 235, 0.8);
+    }
   </style>
 </head>
 <body>
 <div class="app-shell">
-  <!-- SIDEBAR -->
   <aside class="app-sidebar">
-    <div class="app-sidebar-header">
-      <div class="logo-circle">S</div>
-      <div style="font-weight:600; color:#fff;">SAV Manager</div>
-    </div>
+    <div class="app-sidebar-header"><div class="logo-circle">*</div><div class="app-title">ORION</div></div>
     <nav class="app-sidebar-nav">
-      <a href="/dashboard.html" class="app-sidebar-link active"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
-      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i><span>Clients</span></a>
-      <a href="/interventions.html" class="app-sidebar-link"><i class="bi bi-tools"></i><span>Interventions</span></a>
-      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-plus-circle"></i><span>Quick Entry</span></a>
-      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i><span>Machines</span></a>
-      <a href="/users.html" class="app-sidebar-link d-none" id="link-users"><i class="bi bi-person-badge-fill"></i><span>Utilisateurs</span></a>
+      <a href="/dashboard.html" class="app-sidebar-link active"><i class="bi bi-grid-1x2"></i> DASHBOARD</a>
+      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i> CLIENTS</a>
+      <a href="/interventions.html" class="app-sidebar-link"><i class="bi bi-tools"></i> INTERVENTIONS</a>
+      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-lightning"></i> QUICK ENTRY</a>
+      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i> MACHINES</a>
+      <a href="/users.html" class="app-sidebar-link d-none" id="link-users"><i class="bi bi-shield-lock"></i> ADMIN</a>
+      <a href="/settings.html" class="app-sidebar-link"><i class="bi bi-gear"></i> SETTINGS</a>
     </nav>
   </aside>
 
-  <!-- MAIN -->
   <div class="app-main">
     <header class="app-topbar">
-      <div style="font-weight:600; font-size:18px;">Tableau de bord</div>
-      <div class="d-flex align-items-center gap-3">
-        <div class="app-user-chip"><i class="bi bi-person-circle"></i> <span id="current-user">User</span></div>
-        <button id="btn-logout" class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right"></i></button>
+      <div class="app-topbar-title">TABLEAU DE BORD</div>
+      
+      <!-- ACTION ZONE -->
+      <div class="d-flex align-items-center gap-4">
+        
+        <!-- BOUTON AJOUT RAPIDE (GLOW EFFECT) -->
+        <button class="btn-glow" onclick="location.href='/quick-entry.html'">
+          <i class="bi bi-plus-lg"></i> NOUVEAU
+        </button>
+
+        <div class="d-flex align-items-center gap-3 border-start border-secondary ps-4">
+          <div class="icon-btn" onclick="toggleChat()"><i class="bi bi-chat-square-text"></i></div>
+          <div class="icon-btn" onclick="showNotifs()"><i class="bi bi-bell"></i><span class="badge-notif d-none" id="notif-badge"></span></div>
+          
+          <div class="dropdown">
+            <div class="app-user-chip dropdown-toggle" data-bs-toggle="dropdown" style="cursor:pointer">
+              <i class="bi bi-person-circle"></i> <span id="current-user">User</span>
+            </div>
+            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end mt-2">
+              <li><a class="dropdown-item text-danger" href="#" id="btn-logout"><i class="bi bi-power me-2"></i> Déconnexion</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </header>
 
-    <main class="app-content">
-      <!-- QUICK STATS -->
-      <div class="row g-3 mb-4">
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="card-quickstat" onclick="location.href='/interventions.html?today=1'">
-            <div class="card-quickstat-label">Aujourd'hui</div>
-            <div class="card-quickstat-value" id="stat-today">0</div>
-            <div class="card-quickstat-sub">Nouveaux</div>
+    <main class="app-content pt-3">
+      <!-- LIGNE 1: STATS PRINCIPAUX (6 Colonnes Milahatra Tsara) -->
+      <div class="row g-2 mb-3">
+        <!-- 1. AUJOURD'HUI -->
+        <div class="col-md-2">
+          <div class="card-stat" onclick="location.href='/interventions.html?today=1'" style="border-left: 3px solid #fff;">
+            <div class="stat-label">AUJOURD'HUI</div>
+            <div class="stat-value" id="st-today">0</div>
+            <div class="stat-sub">Nouveaux dossiers</div>
           </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="card-quickstat" onclick="location.href='/interventions.html?statut=EN_COURS'">
-            <div class="card-quickstat-label text-warning">En cours</div>
-            <div class="card-quickstat-value" id="stat-en-cours">0</div>
-            <div class="card-quickstat-sub">Dossiers</div>
+        <!-- 2. EN ATTENTE -->
+        <div class="col-md-2">
+          <div class="card-stat" onclick="location.href='/interventions.html?statut=CONFIRME'" style="border-left: 3px solid #3b82f6;">
+            <div class="stat-label" style="color:#3b82f6 !important">EN ATTENTE</div>
+            <div class="stat-value text-primary" id="st-confirme">0</div>
+            <div class="stat-sub">À diagnostiquer</div>
           </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="card-quickstat" onclick="location.href='/interventions.html?statut=TERMINE'">
-            <div class="card-quickstat-label text-success">Terminées</div>
-            <div class="card-quickstat-value" id="stat-termine">0</div>
-            <div class="card-quickstat-sub">Clôturés</div>
+        <!-- 3. EN COURS -->
+        <div class="col-md-2">
+          <div class="card-stat" onclick="location.href='/interventions.html?statut=EN_COURS'" style="border-left: 3px solid #f59e0b;">
+            <div class="stat-label text-warning">EN COURS</div>
+            <div class="stat-value text-warning" id="st-cours">0</div>
+            <div class="stat-sub">En réparation</div>
           </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="card-quickstat" onclick="location.href='/interventions.html?statut=CONFIRME'">
-            <div class="card-quickstat-label text-info">Confirmées</div>
-            <div class="card-quickstat-value" id="stat-confirme">0</div>
-            <div class="card-quickstat-sub">En attente</div>
+        <!-- 4. TERMINEES -->
+        <div class="col-md-2">
+          <div class="card-stat" onclick="location.href='/interventions.html?statut=TERMINE'" style="border-left: 3px solid #22c55e;">
+            <div class="stat-label text-success">TERMINÉES</div>
+            <div class="stat-value text-success" id="st-termine">0</div>
+            <div class="stat-sub">Prêt à livrer</div>
           </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="card-quickstat" onclick="location.href='/interventions.html?statut=ANNULE'">
-            <div class="card-quickstat-label text-danger">Annulées</div>
-            <div class="card-quickstat-value" id="stat-annule">0</div>
-            <div class="card-quickstat-sub">Rejetés</div>
+        <!-- 5. LIVREES -->
+        <div class="col-md-2">
+          <div class="card-stat" onclick="location.href='/interventions.html?statut=LIVREE'" style="border-left: 3px solid #06b6d4;">
+            <div class="stat-label text-info">LIVRÉES</div>
+            <div class="stat-value text-info" id="st-livree">0</div>
+            <div class="stat-sub">Sortie atelier</div>
           </div>
         </div>
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="card-quickstat quick-entry" onclick="location.href='/quick-entry.html'">
-            <div style="font-size: 32px; line-height: 1; margin-bottom: 4px;"><i class="bi bi-plus"></i></div>
-            <div style="font-size: 12px; color: rgba(255,255,255,0.8);">Nouvelle<br>Intervention</div>
+        <!-- 6. ANNULEES -->
+        <div class="col-md-2">
+          <div class="card-stat" onclick="location.href='/interventions.html?statut=ANNULE'" style="border-left: 3px solid #ef4444;">
+            <div class="stat-label text-danger">ANNULÉES</div>
+            <div class="stat-value text-danger" id="st-annule">0</div>
+            <div class="stat-sub">Non réparable</div>
           </div>
         </div>
       </div>
 
-      <!-- GRAPHIQUES -->
-      <div class="row g-4">
+      <!-- LIGNE 2: GRAPHIQUES & TOTAL -->
+      <div class="row g-2">
+        <!-- Activité -->
         <div class="col-lg-8">
-          <div class="card-dashboard">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <div class="card-dashboard-title mb-0">Activité (7 derniers jours)</div>
-            </div>
-            <canvas id="chartByDay" height="100"></canvas>
+          <div class="card p-3 h-100">
+            <div class="card-header-custom">ACTIVITÉ (7 Jours)</div>
+            <div class="chart-container" style="height:200px"><canvas id="chartActivity"></canvas></div>
           </div>
         </div>
+        
+        <!-- Répartition & Total -->
         <div class="col-lg-4">
-          <div class="card-dashboard">
-            <div class="card-dashboard-title">Répartition</div>
-            <canvas id="chartStatus" height="200"></canvas>
+          <div class="card p-3 h-100">
+            <div class="card-header-custom">RÉPARTITION</div>
+            <div class="chart-container" style="height:160px"><canvas id="chartStatus"></canvas></div>
+            <div class="mt-3 pt-2 border-top border-secondary text-center small">
+              <div class="row text-center">
+                <div class="col-6 border-end border-secondary">
+                  <div class="text-muted" style="font-size:9px">TOTAL DOSSIERS</div>
+                  <div class="fs-5 fw-bold text-white" id="st-total">0</div>
+                </div>
+                <div class="col-6">
+                  <div class="text-muted" style="font-size:9px">SOUS GARANTIE</div>
+                  <div class="fs-5 fw-bold" style="color:#8b5cf6" id="st-sav">0</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="row g-4 mt-1">
-        <div class="col-lg-6">
-          <div class="card-dashboard">
-            <div class="card-dashboard-title">Top Marques</div>
-            <canvas id="chartBrand" height="150"></canvas>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="card-dashboard">
-            <div class="card-dashboard-title">Top Pannes</div>
-            <canvas id="chartIssues" height="150"></canvas>
-          </div>
-        </div>
+      <!-- LIGNE 3: TOP LISTS -->
+      <div class="row g-2 mt-1">
+        <div class="col-lg-6"><div class="card p-3"><div class="card-header-custom">TOP MARQUES</div><div class="chart-container" style="height:140px;"><canvas id="chartBrand"></canvas></div></div></div>
+        <div class="col-lg-6"><div class="card p-3"><div class="card-header-custom">TOP PANNES</div><div class="chart-container" style="height:140px;"><canvas id="chartIssues"></canvas></div></div></div>
       </div>
     </main>
   </div>
 </div>
 
+<div class="chat-drawer" id="chat-drawer"><div class="chat-header"><span>MESSAGERIE</span><button class="btn-close btn-close-white" onclick="toggleChat()"></button></div><div class="chat-body" id="chat-box"></div><div class="chat-footer"><form id="chat-form" class="d-flex gap-2"><input id="chat-input" class="form-control form-control-sm" placeholder="Message..."><button class="btn btn-primary btn-sm"><i class="bi bi-send"></i></button></form></div></div>
+<div class="modal fade" id="notifModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">NOTIFICATIONS</h5><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div><div class="modal-body" id="notif-list">Rien à signaler.</div></div></div></div>
+
+<script src="/js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-  // VERIFICATION AUTHENTIFICATION & ROLES
-  function checkAuth() {
-    const user = localStorage.getItem('savUserName');
-    const role = localStorage.getItem('savUserRole');
-    
-    if (!user) {
-      window.location.href = '/login.html';
-      return;
-    }
-    
-    document.getElementById('current-user').textContent = `${user} (${role || 'Tech'})`;
-    
-    // Aseho ny lien "Utilisateurs" raha ADMIN ihany
-    if (role === 'ADMIN') {
-      const linkUsers = document.getElementById('link-users');
-      if (linkUsers) linkUsers.classList.remove('d-none');
-    }
-  }
+  Chart.defaults.color='#888'; Chart.defaults.borderColor='#333'; Chart.defaults.font.family='Rajdhani';
 
-  // LOGOUT
-  document.getElementById('btn-logout').addEventListener('click', () => {
-    localStorage.clear();
-    window.location.href = '/login.html';
-  });
+  const centerTextPlugin={id:'centerText',beforeDraw:function(c){if(c.config.type==='doughnut'){const{width,height,ctx}=c;ctx.restore();const f=(height/100).toFixed(2);ctx.font=`bold ${f}em Orbitron`;ctx.textBaseline="middle";ctx.fillStyle="#fff";const t=c.config.data.datasets[0].data.reduce((a,b)=>a+b,0);const x=Math.round((width-ctx.measureText(t).width)/2),y=height/2;ctx.fillText(t,x,y);ctx.save();}}};
+  Chart.register(centerTextPlugin);
 
-  // CHARGEMENT DONNEES
-  async function loadStats() {
+  async function init() {
     try {
-      const resOverview = await fetch('/stats/overview');
-      const stats = await resOverview.json();
-      const i = stats.interventions;
+      const res = await fetch('/stats/overview'); const data = await res.json(); const i = data.interventions;
+      
+      document.getElementById('st-total').textContent = i.total||0;
+      document.getElementById('st-today').textContent = i.today||0;
+      document.getElementById('st-confirme').textContent = i.nb_confirme||0;
+      document.getElementById('st-cours').textContent = i.nb_en_cours||0;
+      document.getElementById('st-termine').textContent = i.nb_termine||0; // Terminé ihany
+      document.getElementById('st-livree').textContent = i.nb_livree||0;   // Livrée ihany
+      document.getElementById('st-annule').textContent = i.nb_annule||0;
+      document.getElementById('st-sav').textContent = data.garantie.sav||0;
 
-      document.getElementById('stat-today').textContent = i.today || 0;
-      document.getElementById('stat-en-cours').textContent = i.nb_en_cours || 0;
-      document.getElementById('stat-termine').textContent = i.nb_termine || 0;
-      document.getElementById('stat-confirme').textContent = i.nb_confirme || 0;
-      document.getElementById('stat-annule').textContent = i.nb_annule || 0;
+      new Chart(document.getElementById('chartStatus'), {
+        type: 'doughnut',
+        data: { labels:['Confirmé','En cours','Terminé','Livré'], datasets:[{data:[i.nb_confirme,i.nb_en_cours,i.nb_termine,i.nb_livree],backgroundColor:['#3b82f6','#f59e0b','#22c55e','#06b6d4'],borderWidth:0}] },
+        options: { responsive:true, maintainAspectRatio:false, cutout:'70%', plugins:{legend:{display:false}} }
+      });
 
-      renderCharts(i);
-    } catch(e) { console.error(e); }
+      const rDay=await fetch('/stats/interventions-by-day?days=7'); const days=await rDay.json();
+      if(days.length>0) new Chart(document.getElementById('chartActivity'), { type:'bar', data:{labels:days.map(d=>d.jour),datasets:[{label:'Dossiers',data:days.map(d=>d.nb_total),backgroundColor:'#fff',borderRadius:2}]}, options:{responsive:true, maintainAspectRatio:false, scales:{y:{beginAtZero:true}}, plugins:{legend:{display:false}}} });
+
+      const rBrand=await fetch('/stats/interventions-by-brand'); const br=await rBrand.json();
+      if(br.length>0) new Chart(document.getElementById('chartBrand'), { type:'bar', data:{labels:br.map(x=>x.marque),datasets:[{data:br.map(x=>x.nb),backgroundColor:'#3b82f6'}]}, options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}} });
+
+      const rIssue=await fetch('/stats/interventions-by-issue'); const iss=await rIssue.json();
+      if(iss.length>0) new Chart(document.getElementById('chartIssues'), { type:'bar', data:{labels:iss.map(x=>x.panne),datasets:[{data:iss.map(x=>x.nb),backgroundColor:'#ef4444'}]}, options:{indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}} });
+
+    } catch (e) { console.error(e); }
   }
 
-  async function renderCharts(overviewData) {
-    const ctxStatus = document.getElementById('chartStatus').getContext('2d');
-    new Chart(ctxStatus, {
-      type: 'doughnut',
-      data: {
-        labels: ['Confirmé', 'En cours', 'Terminé', 'Annulé'],
-        datasets: [{
-          data: [overviewData.nb_confirme, overviewData.nb_en_cours, overviewData.nb_termine, overviewData.nb_annule],
-          backgroundColor: ['#0dcaf0', '#ffc107', '#198754', '#dc3545'],
-          borderWidth: 0
-        }]
-      },
-      options: { cutout: '70%', plugins: { legend: { position: 'bottom', labels: { font: { family: 'Poppins' } } } } }
-    });
-
-    const resDays = await fetch('/stats/interventions-by-day?days=7');
-    const dataDays = await resDays.json();
-    const ctxDay = document.getElementById('chartByDay').getContext('2d');
-    new Chart(ctxDay, {
-      type: 'bar',
-      data: {
-        labels: dataDays.map(d => d.jour),
-        datasets: [{
-          label: 'Total',
-          data: dataDays.map(d => d.nb_total),
-          backgroundColor: '#0d6efd',
-          borderRadius: 4
-        }]
-      },
-      options: { 
-        plugins: { legend: { display: false } },
-        scales: { y: { beginAtZero: true, grid: { borderDash: [2, 4] } }, x: { grid: { display: false } } }
-      }
-    });
-
-    const resBrands = await fetch('/stats/interventions-by-brand?limit=5');
-    const dataBrands = await resBrands.json();
-    const ctxBrand = document.getElementById('chartBrand').getContext('2d');
-    new Chart(ctxBrand, {
-      type: 'bar',
-      data: {
-        labels: dataBrands.map(d => d.marque),
-        datasets: [{
-          label: 'Interventions',
-          data: dataBrands.map(d => d.nb),
-          backgroundColor: 'rgba(13, 110, 253, 0.7)'
-        }]
-      },
-      options: { indexAxis: 'y', plugins: { legend: { display: false } } }
-    });
-
-    const resIssues = await fetch('/stats/interventions-by-issue?limit=5');
-    const dataIssues = await resIssues.json();
-    const ctxIssue = document.getElementById('chartIssues').getContext('2d');
-    new Chart(ctxIssue, {
-      type: 'bar',
-      data: {
-        labels: dataIssues.map(d => d.panne),
-        datasets: [{
-          label: 'Fréquence',
-          data: dataIssues.map(d => d.nb),
-          backgroundColor: 'rgba(220, 53, 69, 0.7)'
-        }]
-      },
-      options: { indexAxis: 'y', plugins: { legend: { display: false } } }
-    });
-  }
-
-  // EXECUTION
-  checkAuth();
-  loadStats();
+  // TSY AVERINA NY USER CHECK, EFA AO AMIN'NY APP.JS. 
+  // Ny ilaina fotsiny dia ny manavao ny UI amin'ny init()
+  init();
 </script>
 </body>
 </html>

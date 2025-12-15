@@ -1,88 +1,75 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>SAV - Paramètres</title>
+  <meta charset="UTF-8"><title>ORION - Paramètres</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <style>
-    /* Style mitovy */
-    :root { --sidebar-bg: #111827; --sidebar-bg-active: #1f2937; --sidebar-text: #9ca3af; --accent: #0d6efd; --page-bg: #f5f5f5; --border-color: #e5e7eb; }
-    * { box-sizing: border-box; } html, body { height: 100%; }
-    body { margin: 0; background: var(--page-bg); font-family: 'Poppins', sans-serif; padding-top: 60px; }
-    .app-shell { display: flex; min-height: 100vh; }
-    .app-sidebar { width: 240px; background: var(--sidebar-bg); color: var(--sidebar-text); position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; display: flex; flex-direction: column; }
-    .app-sidebar-header { padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:10px; height: 60px; }
-    .logo-circle { width:32px; height:32px; border-radius:50%; background:#f97316; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:18px; }
-    .app-sidebar-nav { padding:12px 0; flex:1; overflow-y:auto; }
-    .app-sidebar-link { display:flex; align-items:center; padding:10px 20px; font-size:14px; color:var(--sidebar-text); text-decoration:none; gap:10px; }
-    .app-sidebar-link:hover { background:var(--sidebar-bg-active); color:#fff; }
-    .app-sidebar-link.active { background:var(--accent); color:#fff; }
-    .app-main { flex: 1; margin-left: 240px; display: flex; flex-direction: column; }
-    .app-topbar { height:60px; background:#fff; display:flex; align-items:center; justify-content:space-between; padding:0 24px; position: fixed; top: 0; right: 0; left: 240px; z-index: 99; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
-    .app-user-chip { display:inline-flex; align-items:center; padding:4px 10px; background:#eff6ff; border-radius:999px; font-size:12px; color:#1d4ed8; gap:6px; font-weight: 500; }
-    .app-content { padding:24px; }
-    .card-std { background: #fff; border-radius: 12px; border: 1px solid var(--border-color); padding: 20px; }
-    @media (max-width: 768px) { .app-sidebar { display:none; } .app-main { margin-left: 0; } .app-topbar { left: 0; } }
-  </style>
+  <link href="/css/orion.css" rel="stylesheet"/>
+  <!-- SECURITY CHECK IMMEUBLE -->
+  <script>
+    const r = localStorage.getItem('savUserRole');
+    if (r !== 'ADMIN') {
+      alert("Accès refusé. Réservé aux Administrateurs.");
+      window.location.href = '/dashboard.html';
+    }
+  </script>
 </head>
 <body>
 <div class="app-shell">
   <aside class="app-sidebar">
-    <div class="app-sidebar-header"><div class="logo-circle">S</div><div style="font-weight:600; color:#fff;">SAV Manager</div></div>
+    <div class="app-sidebar-header"><div class="logo-circle">*</div><div class="app-title">ORION</div></div>
     <nav class="app-sidebar-nav">
-      <a href="/dashboard.html" class="app-sidebar-link"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
-      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i><span>Clients</span></a>
-      <a href="/interventions.html" class="app-sidebar-link"><i class="bi bi-tools"></i><span>Interventions</span></a>
-      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-plus-circle"></i><span>Quick Entry</span></a>
-      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i><span>Machines</span></a>
-      <a href="/users.html" class="app-sidebar-link d-none" id="link-users"><i class="bi bi-person-badge-fill"></i><span>Utilisateurs</span></a>
-      <a href="/settings.html" class="app-sidebar-link active"><i class="bi bi-gear-fill"></i><span>Paramètres</span></a>
+      <a href="/dashboard.html" class="app-sidebar-link"><i class="bi bi-grid-1x2"></i> DASHBOARD</a>
+      <a href="/index.html" class="app-sidebar-link"><i class="bi bi-people"></i> CLIENTS</a>
+      <a href="/interventions.html" class="app-sidebar-link"><i class="bi bi-tools"></i> INTERVENTIONS</a>
+      <a href="/quick-entry.html" class="app-sidebar-link"><i class="bi bi-lightning"></i> QUICK ENTRY</a>
+      <a href="/machines.html" class="app-sidebar-link"><i class="bi bi-laptop"></i> MACHINES</a>
+      <a href="/users.html" class="app-sidebar-link d-none" id="link-users"><i class="bi bi-shield-lock"></i> ADMIN</a>
+      <a href="/settings.html" class="app-sidebar-link active"><i class="bi bi-gear"></i> SETTINGS</a>
     </nav>
   </aside>
 
   <div class="app-main">
     <header class="app-topbar">
-      <div style="font-weight:600; font-size:18px;">Paramètres Atelier</div>
+      <div class="app-topbar-title">PARAMÈTRES ATELIER</div>
       <div class="d-flex align-items-center gap-3">
         <div class="app-user-chip"><i class="bi bi-person-circle"></i> <span id="current-user">User</span></div>
-        <button id="btn-logout" class="btn btn-sm btn-outline-danger"><i class="bi bi-box-arrow-right"></i></button>
+        <button id="btn-logout" class="btn btn-outline-secondary btn-sm">QUITTER</button>
       </div>
     </header>
 
     <main class="app-content">
       <div class="row justify-content-center">
         <div class="col-lg-8">
-          <div class="card-std">
-            <h5 class="mb-4 text-primary">Informations sur l'Atelier (En-tête Ticket)</h5>
+          <div class="form-card p-5">
+            <h5 class="mb-4 text-white border-bottom pb-2 border-secondary">CONFIGURATION GÉNÉRALE</h5>
+            
+            <!-- FORMULAIRE (ID & ENCTYPE IMPORTANTS) -->
             <form id="config-form" enctype="multipart/form-data">
-              <div class="mb-3">
-                <label class="form-label small fw-bold">Nom de l'Atelier</label>
-                <input type="text" id="nom_atelier" name="nom_atelier" class="form-control" required>
-              </div>
-              <div class="mb-3">
-                <label class="form-label small fw-bold">Adresse</label>
-                <input type="text" id="adresse" name="adresse" class="form-control" required>
-              </div>
+              <div class="mb-3"><label class="small text-muted fw-bold">NOM DE L'ATELIER</label><input type="text" id="nom_atelier" name="nom_atelier" class="form-control" required></div>
+              <div class="mb-3"><label class="small text-muted fw-bold">ADRESSE COMPLÈTE</label><input type="text" id="adresse" name="adresse" class="form-control" required></div>
               <div class="row mb-3">
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold">Téléphone</label>
-                  <input type="text" id="telephone" name="telephone" class="form-control" required>
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label small fw-bold">Email</label>
-                  <input type="email" id="email" name="email" class="form-control">
+                <div class="col-md-6"><label class="small text-muted fw-bold">TÉLÉPHONE</label><input type="text" id="telephone" name="telephone" class="form-control" required></div>
+                <div class="col-md-6"><label class="small text-muted fw-bold">EMAIL</label><input type="email" id="email" name="email" class="form-control"></div>
+              </div>
+
+              <hr class="border-secondary my-4">
+              <h6 class="text-white mb-3">RÈGLES GARANTIE</h6>
+              <div class="mb-3"><label class="small text-muted fw-bold">DURÉE (Jours)</label><input type="number" id="jours_garantie" name="jours_garantie" class="form-control" value="30"></div>
+
+              <hr class="border-secondary my-4">
+              <h6 class="text-white mb-3">LOGO (TICKET)</h6>
+              <div class="mb-3 d-flex align-items-center gap-3">
+                <img id="logo-preview" src="" style="width: 60px; height: 60px; object-fit: contain; background: #fff; padding: 5px; border-radius: 4px; display: none;">
+                <div class="flex-grow-1">
+                  <label class="small text-muted fw-bold">CHANGER LE LOGO (PNG/JPG)</label>
+                  <input type="file" id="logo" name="logo" class="form-control" accept="image/*">
                 </div>
               </div>
               
-              <div class="mb-4">
-                <label class="form-label small fw-bold">Logo (Image PNG/JPG)</label>
-                <input type="file" id="logo" name="logo" class="form-control" accept="image/*">
-                <div class="form-text text-muted">Lasa ho logo eo amin'ny PDF.</div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary w-100 py-3 fw-bold">ENREGISTRER</button>
               </div>
-
-              <button type="submit" class="btn btn-primary w-100">Enregistrer les modifications</button>
               <div id="msg" class="text-center mt-3 small"></div>
             </form>
           </div>
@@ -92,17 +79,14 @@
   </div>
 </div>
 
+<script src="/js/app.js"></script>
 <script>
-  function checkAuth() {
-    const user = localStorage.getItem('savUserName');
-    if (!user) window.location.href = '/login.html';
-    if (localStorage.getItem('savUserRole') !== 'ADMIN') { alert("Réservé Admin"); window.location.href='/dashboard.html'; }
-    document.getElementById('current-user').textContent = user;
-    document.getElementById('link-users').classList.remove('d-none');
-  }
-  document.getElementById('btn-logout').addEventListener('click', () => { localStorage.clear(); window.location.href = '/login.html'; });
+  const u = localStorage.getItem('savUserName');
+  document.getElementById('current-user').textContent = u;
+  document.getElementById('link-users').classList.remove('d-none'); // Satria efa Admin no tonga eto
 
-  async function loadConfig() {
+  // LOAD CONFIG
+  async function load() {
     try {
       const res = await fetch('/config');
       const data = await res.json();
@@ -111,28 +95,46 @@
         document.getElementById('adresse').value = data.adresse || '';
         document.getElementById('telephone').value = data.telephone || '';
         document.getElementById('email').value = data.email || '';
+        document.getElementById('jours_garantie').value = data.jours_garantie || 30;
+        
+        if(data.logo_path) {
+          const img = document.getElementById('logo-preview');
+          img.src = data.logo_path; 
+          img.style.display = 'block';
+        }
       }
     } catch(e) { console.error(e); }
   }
 
+  // SAVE CONFIG
   document.getElementById('config-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const msg = document.getElementById('msg');
+    msg.textContent = "Enregistrement...";
+    msg.className = "text-center mt-3 small text-warning";
+    
+    // Mampiasa FormData ho an'ny fichier + texte
     const formData = new FormData(document.getElementById('config-form'));
     
     try {
-      const res = await fetch('/config', { method: 'POST', body: formData });
-      if(res.ok) {
-        document.getElementById('msg').innerHTML = '<span class="text-success fw-bold">Mise à jour réussie !</span>';
+      const res = await fetch('/config', { method:'POST', body:formData });
+      const data = await res.json();
+      
+      if(res.ok && data.success) {
+        msg.textContent = "Mise à jour réussie !";
+        msg.className = "text-center mt-3 small text-success fw-bold";
+        load(); // Reload mba hahitana ny logo vaovao
       } else {
-        document.getElementById('msg').innerHTML = '<span class="text-danger">Erreur server</span>';
+        msg.textContent = "Erreur serveur : " + (data.error || "Inconnue");
+        msg.className = "text-center mt-3 small text-danger";
       }
-    } catch(e) {
-      document.getElementById('msg').textContent = 'Erreur réseau';
+    } catch(err) {
+      msg.textContent = "Erreur réseau";
+      msg.className = "text-center mt-3 small text-danger";
     }
   });
 
-  checkAuth();
-  loadConfig();
+  load();
 </script>
 </body>
 </html>
